@@ -7,7 +7,7 @@ jo FYP roadmap ke mutabiq kaata gaya hai.
 
 ### FYP 1 | MID — Core Detection Pipeline
 - Project setup (`setup.ps1`, `start.ps1`, `stop.ps1`), SQL Server database (`SentinelDb`), login aur user roles (Admin / Operator)
-- Cameras add, edit aur delete karna (**Settings** page; CCTV ya Drone; MJPEG, HLS, MP4 ya Simulated; RTSP link AI service ke liye)
+- Cameras add, edit aur delete karna (**Live Cameras** page par **+ Camera**: Imou/Dahua ya Hikvision ka sirf IP aur password, link khud banta hai; CCTV ya Drone; MJPEG, HLS, MP4 ya Simulated; RTSP link AI service ke liye)
 - AI service: aag (fire), dhuwan (smoke) aur insaan (person) detection, bounding boxes ke saath (YOLOX-Tiny ONNX models, CPU par)
 - **AI Settings** page: AI service online hai ya nahi, kaun se models load hain, aur ek tasveer upload kar ke test
 - Basic incident banna: aag, dhuwan ya khatre mein insaan dikhe to incident khulta hai (severity ke saath) aur **Resolve** hota hai
@@ -18,7 +18,7 @@ jo FYP roadmap ke mutabiq kaata gaya hai.
 - Incident severity, escalation, **Resolve**, **False alarm** aur history (Incidents page ka "What happened" panel, aag ka trend chart)
 - Email aur Telegram alerts (**Notifications & System Health** page par har channel ki haalat aur har delivery)
 - **Emergency dispatch** button (haath se incident kholna aur sab ko alert)
-- Camera lost alert: camera khamosh ho jaye to "Camera lost" incident
+- Camera lost alert: camera khamosh ho jaye to dashboard par "Camera offline" alert (incident nahi banta)
 - Sensors (smoke, temperature) aur smart sprinklers, simulator ke saath: **Sensors** aur **Sprinklers** pages, sensor alerts, sensor lost/stale, aur camera + smoke sensor fusion ("+ SMOKE SENSOR")
 - **Activity Log** page (har waqiye ki live list)
 
@@ -45,7 +45,7 @@ Database ka schema poore project wala hai (saari tables), is liye yahi database 
 3. Admin sab kuch kar sakta hai; Operator dekh aur incident resolve kar sakta hai, lekin cameras nahi badal sakta.
 
 ### 2. Camera add karna (Admin)
-1. Menu mein **Settings** → **Add camera**.
+1. **Live Cameras** page par **+ Camera** dabayein, company chunein, IP, password aur camera number likhein (link khud banta hai).
 2. Naam, zone (jaise `Ground Floor - Lobby`), type (CCTV/Drone) aur stream link bharein.
 3. Format: browser mein chalne wala link ho to **Mjpeg**, **Hls** ya **Mp4**; RTSP link ho to **Simulated** (browser RTSP nahi chala sakta, AI phir bhi parhti hai).
 4. Save karein. AI service ek minute ke andar naya camera parhna shuru kar deti hai. Password dashboard par `***` dikhta hai.
@@ -93,15 +93,15 @@ Asli IP camera na ho to: `ai-service\.venv\Scripts\python ai-service\tools\mjpeg
 Upar laal **Emergency dispatch** button → zone, severity aur message → **Dispatch Now**. Incident khulta hai aur sab channels par alert jata hai. "Activate all sprinklers in this zone" sirf zaroorat par tick karein.
 
 ### 4. Camera lost
-Camera ke frames 10 second se zyada band hon to **Camera lost** incident khulta hai (us zone mein aag khuli ho to High). Frames wapas aayein to camera Online hota hai.
+Camera ke frames 10 second se zyada band hon to dashboard ke banner mein **Camera offline** alert aata hai (incident nahi banta). Frames wapas aayein to camera Online hota hai.
 
 ### 5. Sensors aur sprinklers (simulator ke saath)
 1. `.\start.ps1 -Simulator`: nakli smoke/temperature readings aur aag ka demo.
 2. **Sensors** page: har sensor ki reading, limit, haalat (Normal/Warning/Alarm/Critical/Stale) aur chhota graph; naam par click se poori history.
-3. Reading limit se upar jaye to sensor incident. Sensor chup ho jaye to "Not reporting" aur **Sensor lost** incident.
+3. Reading limit se upar jaye to sensor incident. Sensor chup ho jaye to "Not reporting" aur dashboard par **Sensor offline** alert (incident nahi banta).
 4. Camera ki aag aur usi zone ka smoke sensor saath hon to incident par **+ SMOKE SENSOR**.
 5. **Sprinklers** page: zone ke hisaab se relays; Auto relay emergency mein khud chalta hai (asli data par). Haath se ON/OFF tasdeeq ke baad.
-6. **Settings** page par sensors aur sprinklers add/delete bhi hote hain.
+6. Admin **Sensors** aur **Sprinklers** pages par hi inhein add aur delete karta hai.
 
 ### 6. Activity Log
 **Activity Log** page par har waqiya live aata hai; upar filter buttons (incidents, sensors waghera).
@@ -153,7 +153,7 @@ Tasveerein poore project ki hain, is liye un ke menu mein kuch aise items bhi di
 
 ![Phone par Overview](images/ui-phone-overview.png)
 
-**Settings (cameras)**
+**Settings (cameras)** (purani tasveer: ab yeh form Live Cameras page par hai)
 
 ![Settings (cameras)](images/ui-settings.png)
 

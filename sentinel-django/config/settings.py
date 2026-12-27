@@ -195,6 +195,9 @@ SENTINEL = {
     "SNAPSHOT_DIR": BASE_DIR / env("Notifications__SnapshotDirectory", "App_Data/snapshots"),  # one JPEG per notified incident
     "NOTIFY_RETRY_SECONDS": env_number("Notifications__RetrySeconds", 30),  # one retry for a channel that failed completely
     "AI_BASE_URL": env("AiService__BaseUrl", "http://localhost:8008"),
+    # "false": the site was started without the AI service on purpose, so missing AI frames do not mean a lost camera.
+    "AI_ENABLED": env_bool("AiService__Enabled", True),
+    "VIDEO_RELAY_URL": env("VideoRelay__BaseUrl", "http://127.0.0.1:8091"),  # ai-service/tools/video_relay.py: RTSP -> MJPEG
     "AI_TIMEOUT_SECONDS": env_number("AiService__TimeoutSeconds", 20),
     "AI_MAX_IMAGE_BYTES": int(env_number("AiService__MaxImageBytes", 5 * 1024 * 1024)),
 }

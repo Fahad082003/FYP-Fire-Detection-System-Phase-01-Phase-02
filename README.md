@@ -7,7 +7,7 @@ Yeh repo FireVision AI FYP ka **phase wala hissa** hai: is mein sirf neeche likh
 
 ### FYP 1 | MID — Core Detection Pipeline
 - Project setup (`setup.ps1`, `start.ps1`, `stop.ps1`), SQL Server database (`SentinelDb`), login aur user roles (Admin / Operator)
-- Cameras add, edit aur delete karna (**Settings** page; CCTV ya Drone; MJPEG, HLS, MP4 ya Simulated; RTSP link AI service ke liye)
+- Cameras add, edit aur delete karna (**Live Cameras** page par **+ Camera**: Imou/Dahua ya Hikvision ka sirf IP aur password, link khud banta hai; CCTV ya Drone; MJPEG, HLS, MP4 ya Simulated; RTSP link AI service ke liye)
 - AI service: aag (fire), dhuwan (smoke) aur insaan (person) detection, bounding boxes ke saath (YOLOX-Tiny ONNX models, CPU par)
 - **AI Settings** page: AI service online hai ya nahi, kaun se models load hain, aur ek tasveer upload kar ke test
 - Basic incident banna: aag, dhuwan ya khatre mein insaan dikhe to incident khulta hai (severity ke saath) aur **Resolve** hota hai
@@ -18,7 +18,7 @@ Yeh repo FireVision AI FYP ka **phase wala hissa** hai: is mein sirf neeche likh
 - Incident severity, escalation, **Resolve**, **False alarm** aur history (Incidents page ka "What happened" panel, aag ka trend chart)
 - Email aur Telegram alerts (**Notifications & System Health** page par har channel ki haalat aur har delivery)
 - **Emergency dispatch** button (haath se incident kholna aur sab ko alert)
-- Camera lost alert: camera khamosh ho jaye to "Camera lost" incident
+- Camera lost alert: camera khamosh ho jaye to dashboard par "Camera offline" alert (incident nahi banta)
 - Sensors (smoke, temperature) aur smart sprinklers, simulator ke saath: **Sensors** aur **Sprinklers** pages, sensor alerts, sensor lost/stale, aur camera + smoke sensor fusion ("+ SMOKE SENSOR")
 - **Activity Log** page (har waqiye ki live list)
 
@@ -100,9 +100,9 @@ cd ..
 ```
 
 `Seed__AdminEmail` aur `Seed__AdminPassword` se login karein. Admin account server ke pehle start par banta hai, jab Users table khali ho. `Seed__AdminPassword` bhara hona chahiye (setup.ps1 khud bharta hai): khali ho to `start.ps1` se chalne par admin nahi banta.
-- Admin **Settings** page par customer ke apne cameras add, edit aur delete karta hai. Stream passwords dashboard users ko `***` dikhte hain; asli link sirf AI service ko jata hai.
+- Admin **Live Cameras** page par customer ke apne cameras add, edit aur delete karta hai (company, IP aur password se link khud banta hai; RTSP video website par `ai-service\tools\video_relay.py` ke zariye dikhti hai, jise `start.ps1` khud chalata hai). Stream passwords dashboard users ko `***` dikhte hain; asli link sirf AI service ko jata hai.
 - `SENTINEL_DEVICE_KEY` set ho to AI service har 60 s server se camera list dobara parhti hai, is liye naya camera ek minute ke andar analyse hone lagta hai.
-- IP camera ke baghair live test: `ai-service\tools\mjpeg_camera.py 0` laptop webcam (ya video file) ko MJPEG bana kar `http://127.0.0.1:8090/video` par deta hai; Settings page par format Mjpeg ke saath add karein.
+- IP camera ke baghair live test: `ai-service\tools\mjpeg_camera.py 0` laptop webcam (ya video file) ko MJPEG bana kar `http://127.0.0.1:8090/video` par deta hai; Live Cameras page par company "Other: I have the link" aur format Mjpeg ke saath add karein.
 
 **Zaroori:** `SentinelDb` par kabhi `manage.py migrate` mat chalayein (database router waise bhi rok deta hai). Django models unmanaged hain; schema nahi badalta.
 
