@@ -45,9 +45,9 @@ Database ka schema poore project wala hai (saari tables), is liye yahi database 
 3. Admin sab kuch kar sakta hai; Operator dekh aur incident resolve kar sakta hai, lekin cameras nahi badal sakta.
 
 ### 2. Camera add karna (Admin)
-1. **Live Cameras** page par **+ Camera** dabayein, company chunein, IP, password aur camera number likhein (link khud banta hai).
-2. Naam, zone (jaise `Ground Floor - Lobby`), type (CCTV/Drone) aur stream link bharein.
-3. Format: browser mein chalne wala link ho to **Mjpeg**, **Hls** ya **Mp4**; RTSP link ho to **Simulated** (browser RTSP nahi chala sakta, AI phir bhi parhti hai).
+1. **Live Cameras** page par **+ Camera** dabayein. Id, naam, type (CCTV/Drone) aur area (jaise `Ground Floor - Lobby`) likhein.
+2. **Camera company** chunein (Imou / Dahua ya Hikvision), phir IP, password aur camera number: link khud banta hai. NVR ho to NVR ka IP, aur har camera ka number alag (1, 2, 3...). Ghalat number = ghalat camera ki video.
+3. Doosri company ya apna link: **Other: I have the link**. Format **Mjpeg**, **Hls** ya **Mp4**; RTSP link ke liye **Mjpeg** (video bhi dikhe, `start.ps1` ka converter khud chalta hai) ya **Simulated** (sirf AI ke dabbe).
 4. Save karein. AI service ek minute ke andar naya camera parhna shuru kar deti hai. Password dashboard par `***` dikhta hai.
 5. Edit ya Delete bhi isi page se (delete se pehle tasdeeq poochi jati hai).
 
@@ -65,11 +65,11 @@ Asli IP camera na ho to: `ai-service\.venv\Scripts\python ai-service\tools\mjpeg
 
 ### 5. Incidents
 1. Aag, dhuwan ya khatre mein insaan dikhe (3 frames tak pakka hone par) to incident khulta hai, toast aata hai aur alarm bajta hai (upar speaker button se band).
-2. **Incidents** page: Open / All. Incident par click se tafseel.
-3. Khatra khatam ho to **Resolve**. Alarm ruk jata hai.
+2. **Incidents** page par sirf khule incidents hain. Incident par click se tafseel.
+3. Khatra khatam ho to **Resolve**. Alarm ruk jata hai, incident list se hat jata hai aur history **Activity Log** par rehti hai.
 
 ### 6. Overview aur System Health
-1. **Overview**: building status (Safe / Warning / Emergency), cameras, open incidents, aur cameras ki wall.
+1. **Overview**: building status (Safe / Needs your attention / Emergency), cameras, open incidents, aur cameras ki wall.
 2. Upar status banner batata hai ke AI aur live link theek hain ya nahi.
 3. **Notifications** page ka "System health" hissa: Database, Django, AI service, AI models, cameras aur live updates ki haalat (Show details se poori table).
 
@@ -79,7 +79,7 @@ Asli IP camera na ho to: `ai-service\.venv\Scripts\python ai-service\tools\mjpeg
 ## Phase 2 ke features
 
 ### 1. Incident history, escalation aur false alarm
-1. **Activity Log** page par **Saved history** mein incident chunein. Us ki poori history (opened, escalated, aag/dhuwan measurements, resolved) aur aag ka trend chart.
+1. **Activity Log** page par **Saved history** mein incident chunein. Us ki poori history (opened, escalated, resolved waghera) aur aag ka trend chart.
 2. Aag barhe ya khatre mein log hon to incident **escalate** hota hai (Medium → High → Critical).
 3. Ghalat alarm ho to **False alarm** (tasdeeq ke baad): incident band hota hai aur history mein "False alarm" rehta hai.
 
@@ -101,10 +101,10 @@ Camera ke frames 10 second se zyada band hon to dashboard ke banner mein **Camer
 3. Reading limit se upar jaye to sensor incident. Sensor chup ho jaye to "Not reporting" aur dashboard par **Sensor offline** alert (incident nahi banta).
 4. Camera ki aag aur usi zone ka smoke sensor saath hon to incident par **+ SMOKE SENSOR**.
 5. **Sprinklers** page: zone ke hisaab se relays; Auto relay emergency mein khud chalta hai (asli data par). Haath se ON/OFF tasdeeq ke baad.
-6. Admin **Sensors** aur **Sprinklers** pages par hi inhein add aur delete karta hai.
+6. Admin **Sensors** aur **Sprinklers** pages par hi inhein add (**+ Sensor**, **+ Sprinkler**) aur delete karta hai.
 
 ### 6. Activity Log
-**Activity Log** page par har waqiya live aata hai; upar filter buttons (incidents, sensors waghera).
+**Activity Log** page par har waqiya live aata hai; upar filter buttons (incidents, sensors waghera). Neeche **Saved history** mein saare khule aur band incidents ka record hai.
 
 
 ## Tests
@@ -119,7 +119,7 @@ Is repo ke nateeje (2026-12-18): Django **197/197**, browser e2e **19/19**. Yeh 
 
 ## Tasveerein
 
-Tasveerein poore project ki hain, is liye un ke menu mein kuch aise items bhi dikhte hain jo is phase mein nahi.
+Tasveerein isi repo ki hain (2026-12-28), farzi (simulated) data ke saath.
 
 **Camera tile (AI boxes)**
 
@@ -153,9 +153,9 @@ Tasveerein poore project ki hain, is liye un ke menu mein kuch aise items bhi di
 
 ![Phone par Overview](images/ui-phone-overview.png)
 
-**Settings (cameras)** (purani tasveer: ab yeh form Live Cameras page par hai)
+**Camera add karna (+ Camera)**
 
-![Settings (cameras)](images/ui-settings.png)
+![Camera add karna](images/ui-camera-form.png)
 
 **Activity Log**
 
@@ -172,6 +172,10 @@ Tasveerein poore project ki hain, is liye un ke menu mein kuch aise items bhi di
 **Sensors**
 
 ![Sensors](images/ui-sensors.png)
+
+**Sensor add karna (+ Sensor)**
+
+![Sensor add karna](images/ui-sensor-form.png)
 
 **Sprinklers**
 
