@@ -15,7 +15,7 @@ jo FYP roadmap ke mutabiq kaata gaya hai.
 - Simulator (`.\start.ps1 -Simulator`): bina asli camera ke nakli camera frames aur aag ka demo
 
 ### FYP 1 | FINAL — Alerts aur Response
-- Incident severity, escalation, **Resolve**, **False alarm** aur history (Incidents page ka "What happened" panel, aag ka trend chart)
+- Incident severity, escalation, **Resolve**, **False alarm** (Incidents page) aur history (Activity Log page, aag ka trend chart)
 - Email aur Telegram alerts (**Notifications & System Health** page par har channel ki haalat aur har delivery)
 - **Emergency dispatch** button (haath se incident kholna aur sab ko alert)
 - Camera lost alert: camera khamosh ho jaye to dashboard par "Camera offline" alert (incident nahi banta)
@@ -79,7 +79,7 @@ Asli IP camera na ho to: `ai-service\.venv\Scripts\python ai-service\tools\mjpeg
 ## Phase 2 ke features
 
 ### 1. Incident history, escalation aur false alarm
-1. **Incidents** page par incident chunein. Daayein **What happened** panel mein us ki poori history (opened, escalated, aag/dhuwan measurements, resolved) aur aag ka trend chart.
+1. **Activity Log** page par **Saved history** mein incident chunein. Us ki poori history (opened, escalated, aag/dhuwan measurements, resolved) aur aag ka trend chart.
 2. Aag barhe ya khatre mein log hon to incident **escalate** hota hai (Medium → High → Critical).
 3. Ghalat alarm ho to **False alarm** (tasdeeq ke baad): incident band hota hai aur history mein "False alarm" rehta hai.
 

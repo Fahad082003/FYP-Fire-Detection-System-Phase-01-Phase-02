@@ -15,7 +15,7 @@ Yeh repo FireVision AI FYP ka **phase wala hissa** hai: is mein sirf neeche likh
 - Simulator (`.\start.ps1 -Simulator`): bina asli camera ke nakli camera frames aur aag ka demo
 
 ### FYP 1 | FINAL — Alerts aur Response
-- Incident severity, escalation, **Resolve**, **False alarm** aur history (Incidents page ka "What happened" panel, aag ka trend chart)
+- Incident severity, escalation, **Resolve**, **False alarm** (Incidents page) aur history (Activity Log page, aag ka trend chart)
 - Email aur Telegram alerts (**Notifications & System Health** page par har channel ki haalat aur har delivery)
 - **Emergency dispatch** button (haath se incident kholna aur sab ko alert)
 - Camera lost alert: camera khamosh ho jaye to dashboard par "Camera offline" alert (incident nahi banta)
