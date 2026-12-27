@@ -29,11 +29,11 @@ jo FYP roadmap ke mutabiq kaata gaya hai.
 
 ## Shuru karna
 
-1. `.\setup.ps1` (Python, venv, ODBC, `.env`, SQL Server aur models check).
-2. `.env` mein `Jwt__SigningKey`, `Device__ApiKey`, `Device__SensorApiKey`, `Seed__AdminEmail`, `Seed__AdminPassword` aur `ConnectionStrings__Sentinel` bharein.
-3. Database: `.\database\load.ps1` (repo wala backup restore, local `SentinelDb` OVERWRITE hota hai) ya khali database ke liye
-   `sentinel-django\.venv\Scripts\python sentinel-django\manage.py create_schema`.
-4. `.\start.ps1` (ya `.\start.ps1 -Simulator`), phir http://localhost:5291. Band karna: `.\stop.ps1`.
+1. `powershell -ExecutionPolicy Bypass -File .\setup.ps1`: Python, ODBC, SQL Server Express, dono venv, `.env`, database
+   aur tables, sab khud banata hai aur application chala deta hai.
+2. Login: email aur password `.env` mein `Seed__AdminEmail` aur `Seed__AdminPassword` hain.
+3. Doosre PC ka database chahiye to (optional): `.\database\load.ps1 -Server 'localhost\SQLEXPRESS'` (local `SentinelDb` OVERWRITE hota hai).
+4. Agli dafa: `.\start.ps1` (ya `.\start.ps1 -Simulator`), phir http://localhost:5291. Band karna: `.\stop.ps1`.
 
 Database ka schema poore project wala hai (saari tables), is liye yahi database agle phase ke repo ke saath bhi chalta hai.
 
